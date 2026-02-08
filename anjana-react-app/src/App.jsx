@@ -21,6 +21,16 @@ const App = () => {
   const touchStartX = useRef(null);
   const touchEndX = useRef(null);
   const [isSlidePaused, setIsSlidePaused] = useState(false);
+  
+  // Form fields state
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    email: '',
+    address: '',
+    instructions: ''
+  });
+  
   const bubbles = INITIAL_BUBBLES;
 
   const products = [
@@ -28,7 +38,7 @@ const App = () => {
       id: 1,
       name: 'Watalappan',
       description: 'Traditional Sri Lankan coconut custard with cardamom and jaggery',
-      price: 'LKR 350',
+      price: '',
       image: '/watalappan.jpeg',
       category: 'Traditional',
       color: 'from-red-200 to-orange-200'
@@ -37,7 +47,7 @@ const App = () => {
       id: 2,
       name: 'Caramel Pudding',
       description: 'Creamy vanilla pudding with rich caramel topping',
-      price: 'LKR 280',
+      price: '',
       image: '/caramelpuddng.jpeg',
       category: 'Classic',
       color: 'from-orange-200 to-yellow-200'
@@ -46,7 +56,7 @@ const App = () => {
       id: 3,
       name: 'Jelly Pudding',
       description: 'Layered colorful jelly with creamy milk base',
-      price: 'LKR 250',
+      price: '',
       image: '/jellypuddibg.jpeg',
       category: 'Fun',
       color: 'from-pink-200 to-purple-200'
@@ -55,7 +65,7 @@ const App = () => {
       id: 4,
       name: 'Jelly Yoghurt',
       description: 'Refreshing yogurt with fruit jelly pieces',
-      price: 'LKR 220',
+      price: '',
       image: '/jellyyoghurt.jpeg',
       category: 'Healthy',
       color: 'from-green-200 to-teal-200'
@@ -63,8 +73,8 @@ const App = () => {
     {
       id: 5,
       name: 'Biscuit Pudding',
-      description: 'Crunchy biscuit layers with sweet cream filling',
-      price: 'LKR 300',
+      description: 'Crunchy biscuit layers with sweet chocolate cream filling',
+      price: '',
       image: '/biscuitpudding.jpeg',
       category: 'Crunchy',
       color: 'from-amber-200 to-red-200'
@@ -72,8 +82,8 @@ const App = () => {
     {
       id: 6,
       name: 'Fruit Salad',
-      description: 'Fresh seasonal fruits in light syrup with cream',
-      price: 'LKR 320',
+      description: 'Fresh seasonal fruits',
+      price: '',
       image: '/fruitsalad.jpeg',
       category: 'Fresh',
       color: 'from-red-200 to-pink-200'
@@ -115,6 +125,45 @@ const App = () => {
 
   const _handleContactClick = () => {
     _setShowOrderForm(true);
+  };
+
+  // Handle form input changes
+  const handleFormChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  // Handle form submission - Send to WhatsApp
+  const handleOrderSubmit = (e) => {
+    e.preventDefault();
+    
+    // Format the message
+    const message = `*New Order from Anjana Products*%0A%0A` +
+      `*Name:* ${formData.name}%0A` +
+      `*Phone:* ${formData.phone}%0A` +
+      `*Email:* ${formData.email}%0A` +
+      `*Delivery Address:* ${formData.address}%0A` +
+      `*Special Instructions:* ${formData.instructions || 'None'}%0A%0A` +
+      `_This order was submitted from our website_`;
+    
+    // Open WhatsApp with the message
+    const whatsappNumber = '94718387397'; // Sri Lanka number without +
+    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${message}`;
+    
+    // Open WhatsApp
+    window.open(whatsappUrl, '_blank');
+    
+    // Reset form
+    setFormData({
+      name: '',
+      phone: '',
+      email: '',
+      address: '',
+      instructions: ''
+    });
   };
 
   // Auto-rotate testimonials
@@ -211,13 +260,13 @@ const App = () => {
             </div>
             <div className="hidden md:flex items-center space-x-4">
               <span className="text-sm text-gray-600">Follow us</span>
-              <a href="#" aria-label="Facebook" target="_blank" rel="noopener noreferrer" className="hover:opacity-80">
+              <a href="https://www.facebook.com/profile.php?id=61585869355764&mibextid=ZbWKwL" aria-label="Facebook" target="_blank" rel="noopener noreferrer" className="hover:opacity-80">
                 <Facebook className="w-5 h-5 text-blue-600" />
               </a>
-              <a href="#" aria-label="Instagram" target="_blank" rel="noopener noreferrer" className="hover:opacity-80">
+              <a href="https://www.instagram.com/anjana_desserts?igsh=OWx5MnA5aWVybHJx&utm_source=ig_contact_invite" aria-label="Instagram" target="_blank" rel="noopener noreferrer" className="hover:opacity-80">
                 <Instagram className="w-5 h-5 text-pink-500" />
               </a>
-              <a href="#" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer" className="hover:opacity-80">
+              <a href="https://www.linkedin.com/company/anjana-products-sl/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer" className="hover:opacity-80">
                 <Linkedin className="w-5 h-5 text-blue-700" />
               </a>
             </div>
@@ -254,13 +303,13 @@ const App = () => {
               ))}
               <div className="mt-3 flex items-center space-x-4">
                 <span className="text-sm text-gray-600">Follow us</span>
-                <a href="#" aria-label="Facebook" target="_blank" rel="noopener noreferrer" className="hover:opacity-80">
+                <a href="https://www.facebook.com/profile.php?id=61585869355764&mibextid=ZbWKwL" aria-label="Facebook" target="_blank" rel="noopener noreferrer" className="hover:opacity-80">
                   <Facebook className="w-5 h-5 text-blue-600" />
                 </a>
-                <a href="#" aria-label="Instagram" target="_blank" rel="noopener noreferrer" className="hover:opacity-80">
+                <a href="https://www.instagram.com/anjana_desserts?igsh=OWx5MnA5aWVybHJx&utm_source=ig_contact_invite" aria-label="Instagram" target="_blank" rel="noopener noreferrer" className="hover:opacity-80">
                   <Instagram className="w-5 h-5 text-pink-500" />
                 </a>
-                <a href="#" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer" className="hover:opacity-80">
+                <a href="https://www.linkedin.com/company/anjana-products-sl/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer" className="hover:opacity-80">
                   <Linkedin className="w-5 h-5 text-blue-700" />
                 </a>
               </div>
@@ -617,13 +666,13 @@ const App = () => {
               <div className="pt-4">
                 <h3 className="font-bold text-xl text-gray-800 mb-4">Follow Us</h3>
                 <div className="flex space-x-6">
-                  <a href="#" className="bg-white/90 backdrop-blur-sm p-4 rounded-2xl shadow-lg text-red-500 hover:text-red-600 transition-colors border border-red-200">
+                  <a href="https://www.facebook.com/profile.php?id=61585869355764&mibextid=ZbWKwL" className="bg-white/90 backdrop-blur-sm p-4 rounded-2xl shadow-lg text-red-500 hover:text-red-600 transition-colors border border-red-200">
                     <Facebook className="w-6 h-6" />
                   </a>
-                  <a href="#" className="bg-white/90 backdrop-blur-sm p-4 rounded-2xl shadow-lg text-red-500 hover:text-red-600 transition-colors border border-red-200">
+                  <a href="https://www.instagram.com/anjana_desserts?igsh=OWx5MnA5aWVybHJx&utm_source=ig_contact_invite" className="bg-white/90 backdrop-blur-sm p-4 rounded-2xl shadow-lg text-red-500 hover:text-red-600 transition-colors border border-red-200">
                     <Instagram className="w-6 h-6" />
                   </a>
-                  <a href="#" className="bg-white/90 backdrop-blur-sm p-4 rounded-2xl shadow-lg text-red-500 hover:text-red-600 transition-colors border border-red-200">
+                  <a href="https://www.linkedin.com/company/anjana-products-sl/" className="bg-white/90 backdrop-blur-sm p-4 rounded-2xl shadow-lg text-red-500 hover:text-red-600 transition-colors border border-red-200">
                     <Linkedin className="w-6 h-6" />
                   </a>
                 </div>
@@ -632,11 +681,15 @@ const App = () => {
             
             <div className="bg-white/90 backdrop-blur-sm p-10 rounded-3xl shadow-2xl border border-red-200">
               <h3 className="text-3xl font-bold text-gray-800 mb-8 text-center">Order Form</h3>
-              <form className="space-y-6">
+              <form onSubmit={handleOrderSubmit} className="space-y-6">
                 <div>
                   <label className="block text-gray-700 mb-3 font-medium text-lg">Name</label>
                   <input 
                     type="text" 
+                    name="name"
+                    value={formData.name}
+                    onChange={handleFormChange}
+                    required
                     className="w-full px-6 py-4 border border-gray-300 rounded-2xl focus:outline-none focus:ring-3 focus:ring-red-500 focus:border-transparent text-lg"
                     placeholder="Your Name"
                   />
@@ -645,6 +698,10 @@ const App = () => {
                   <label className="block text-gray-700 mb-3 font-medium text-lg">Phone</label>
                   <input 
                     type="tel" 
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleFormChange}
+                    required
                     className="w-full px-6 py-4 border border-gray-300 rounded-2xl focus:outline-none focus:ring-3 focus:ring-red-500 focus:border-transparent text-lg"
                     placeholder="Your Phone Number"
                   />
@@ -653,6 +710,9 @@ const App = () => {
                   <label className="block text-gray-700 mb-3 font-medium text-lg">Email</label>
                   <input 
                     type="email" 
+                    name="email"
+                    value={formData.email}
+                    onChange={handleFormChange}
                     className="w-full px-6 py-4 border border-gray-300 rounded-2xl focus:outline-none focus:ring-3 focus:ring-red-500 focus:border-transparent text-lg"
                     placeholder="your@email.com"
                   />
@@ -660,6 +720,10 @@ const App = () => {
                 <div>
                   <label className="block text-gray-700 mb-3 font-medium text-lg">Delivery Address</label>
                   <textarea 
+                    name="address"
+                    value={formData.address}
+                    onChange={handleFormChange}
+                    required
                     className="w-full px-6 py-4 border border-gray-300 rounded-2xl focus:outline-none focus:ring-3 focus:ring-red-500 focus:border-transparent text-lg"
                     rows="3"
                     placeholder="Your Delivery Address"
@@ -668,6 +732,9 @@ const App = () => {
                 <div>
                   <label className="block text-gray-700 mb-3 font-medium text-lg">Special Instructions</label>
                   <textarea 
+                    name="instructions"
+                    value={formData.instructions}
+                    onChange={handleFormChange}
                     className="w-full px-6 py-4 border border-gray-300 rounded-2xl focus:outline-none focus:ring-3 focus:ring-red-500 focus:border-transparent text-lg"
                     rows="3"
                     placeholder="Any special requests or instructions"
@@ -700,13 +767,13 @@ const App = () => {
             </div>
             
             <div className="flex space-x-8">
-              <a href="#" className="text-red-200 hover:text-white transition-colors text-2xl">
+              <a href="https://www.facebook.com/profile.php?id=61585869355764&mibextid=ZbWKwL" className="text-red-200 hover:text-white transition-colors text-2xl">
                 <Facebook className="w-8 h-8" />
               </a>
-              <a href="#" className="text-red-200 hover:text-white transition-colors text-2xl">
+              <a href="https://www.instagram.com/anjana_desserts?igsh=OWx5MnA5aWVybHJx&utm_source=ig_contact_invite" className="text-red-200 hover:text-white transition-colors text-2xl">
                 <Instagram className="w-8 h-8" />
               </a>
-              <a href="#" className="text-red-200 hover:text-white transition-colors text-2xl">
+              <a href="https://www.linkedin.com/company/anjana-products-sl/" className="text-red-200 hover:text-white transition-colors text-2xl">
                 <Linkedin className="w-8 h-8" />
               </a>
             </div>
